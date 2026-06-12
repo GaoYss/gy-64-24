@@ -217,10 +217,42 @@ class InMemoryStore:
         return None
 
     def summary(self) -> dict[str, Any]:
+        today = date.today()
+        warning_days = 7
+        delivered_statuses = {"delivered", "accepted", "returned"}
+
         active_projects = [project for project in self.projects if project["progress"] < 100]
         procurement_budget = sum(item["budget"] for item in self.procurements)
         pending_inspections = sum(1 for item in self.inspections if item["result"] == "pending")
         avg_progress = round(sum(project["progress"] for project in self.projects) / len(self.projects))
+
+        def _days_left(req_date_str: str) -> int:
+            req_date = date.fromisoformat(req_date_str)
+            return (req_date - today).days
+
+        upcoming_procurements = []
+        overdue_procurements = []
+
+        for item in self.procurements:
+            if item["status"] in delivered_statuses:
+                continue
+            days_left = _days_left(item["required_date"])
+            procurement_item = {
+                "id": item["id"],
+                "project_name": item["project_name"],
+                "material": item["material"],
+                "supplier": item["supplier"],
+                "status": item["status"],
+                "required_date": item["required_date"],
+                "days_left": days_left,
+            }
+            if days_left < 0:
+                overdue_procurements.append(procurement_item)
+            elif days_left <= warning_days:
+                upcoming_procurements.append(procurement_item)
+
+        upcoming_procurements.sort(key=lambda x: x["days_left"])
+        overdue_procurements.sort(key=lambda x: x["days_left"])
 
         return {
             "generated_at": datetime.now().isoformat(timespec="seconds"),
@@ -244,6 +276,8 @@ class InMemoryStore:
                 }
                 for project in sorted(self.projects, key=lambda item: item["progress"], reverse=True)
             ],
+            "upcoming_procurements": upcoming_procurements,
+            "overdue_procurements": overdue_procurements,
         }
 
 

@@ -9,3 +9,5 @@ class DashboardSummary(BaseModel):
     procurement_budget: float
     phase_distribution: list[dict[str, Any]]
     recent_updates: list[dict[str, Any]]
+    upcoming_procurements: list[dict[str, Any]]
+    overdue_procurements: list[dict[str, Any]]

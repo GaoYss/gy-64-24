@@ -435,6 +435,116 @@ td {
   }
 }
 
+.procurement-alerts {
+  display: grid;
+  gap: 14px;
+}
+
+.alert-panel {
+  border-width: 2px;
+}
+
+.risk-panel {
+  border-color: #fecaca;
+  background: #fff5f5;
+}
+
+.warning-panel {
+  border-color: #fed7aa;
+  background: #fff7ed;
+}
+
+.alert-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  margin: 0;
+}
+
+.risk-panel .alert-heading {
+  color: #b91c1c;
+}
+
+.warning-panel .alert-heading {
+  color: #c2410c;
+}
+
+.alert-count {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.risk-panel .alert-count {
+  color: #dc2626;
+}
+
+.warning-panel .alert-count {
+  color: #ea580c;
+}
+
+.procurement-alert-list {
+  display: grid;
+  gap: 10px;
+}
+
+.procurement-alert-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #edf1f3;
+}
+
+.procurement-alert-row.risk {
+  border-left: 4px solid #ef4444;
+}
+
+.procurement-alert-row.warning {
+  border-left: 4px solid #f97316;
+}
+
+.alert-main strong {
+  display: block;
+  font-size: 14px;
+}
+
+.alert-main p {
+  margin: 4px 0 0;
+  color: #64727e;
+  font-size: 13px;
+}
+
+.alert-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.days-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.days-badge.overdue {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.days-badge.upcoming {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
 @media (max-width: 620px) {
   .topbar {
     align-items: flex-start;
@@ -448,5 +558,15 @@ td {
   .metric-card strong,
   .topbar h1 {
     font-size: 24px;
+  }
+
+  .procurement-alert-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .alert-meta {
+    width: 100%;
+    justify-content: space-between;
   }
 }
